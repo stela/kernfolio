@@ -52,3 +52,6 @@ Thumbs.db
 
 # Dumps written by scripts/postgres-major-upgrade.sh (all data: never commit)
 pg-upgrade-*/
+
+# Kotlin Gradle plugin session/compiler state
+.kotlin/
