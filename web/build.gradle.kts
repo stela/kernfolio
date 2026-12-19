@@ -10,7 +10,7 @@ plugins {
 }
 
 dependencies {
-    implementation("org.springframework.cloud:spring-cloud-starter-vault-config:5.1.0")
+    implementation("org.springframework.cloud:spring-cloud-starter-vault-config:5.1.1")
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-security")
@@ -41,6 +41,11 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-selenium")
     testImplementation("com.icegreen:greenmail-junit5:2.1.15")
     testRuntimeOnly("com.h2database:h2")
+
+    constraints {
+        // CVE-2026-103611..103617: spring-cloud-starter 5.1.1 still pins 1.86.
+        implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+    }
 }
 
 val tailwindBuild = tasks.register<Exec>("tailwindBuild") {

@@ -2,7 +2,7 @@ plugins {
     kotlin("jvm") version "2.4.21" apply false
     kotlin("plugin.spring") version "2.4.21" apply false
     kotlin("plugin.jpa") version "2.4.21" apply false
-    id("org.springframework.boot") version "4.2.0" apply false
+    id("org.springframework.boot") version "4.2.1" apply false
     id("io.spring.dependency-management") version "1.1.7" apply false
     id("org.owasp.dependencycheck") version "13.0.0"
 }
@@ -13,6 +13,8 @@ plugins {
 dependencyCheck {
     failBuildOnCVSS = 5.0f
     formats = listOf("HTML", "JSON")
+    // Version-pinned false positives, each with its reasoning.
+    suppressionFile = "config/dependency-check-suppressions.xml"
     nvd {
         apiKey = findProperty("nvd.apiKey") as String?
     }
